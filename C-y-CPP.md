@@ -36,4 +36,10 @@ Tomamos como base de que estamos haciendo una distribución de Linux y salvo req
 Gran parte de la funcionalidad específica de Linux se ofrece mediante la interfaz de /dev, /proc o /sysfs. Como se ha mencionado antes asumamos sin miedo que va a estar ahí siempre y hagamos uso del potencial que Linux ofrece.
 
 ## Librerías de terceros
-En la medida de lo posible evitaremos arrastrar dependencias
+En la medida de lo posible evitaremos arrastrar dependencias. Las dependencias de terceros pueden traer problemas, por ejemplo: Licencias incompatibles, cambios de API, paradigmas diferentes, complejidad en la construcción. Usaremos una librería de terceros cuando exista un buen motivo, como puede ser el caso de xmlrpc o Qt. Para una simple función es mucho mas práctico hacerla nuestra que arrastrar toda la librería, incluso un copia-pega respetando la autoría. De esta forma se reducen las dependencias, se agiliza la compilación y la depuración. No obstante es una linea gris.
+
+## Librerías gráficas
+Empleamos Qt para las aplicaciones gráficas ya que hemos adoptado Plasma como escritorio, no usamos Gtk mas que para casos concretos.
+
+## KDE Frameworks
+Aunque no está muy bien documentada, provee algunas buenas utilidades por encima de Qt.
