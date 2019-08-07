@@ -24,3 +24,16 @@ int main(int argc,char* argv[])
 }
 ```
 Como se ha comentado antes, desde C++ se puede hacer uso de la librería ANSI C, pero intentaremos hacer las cosas usando las funciones de la librería estándar de C++ en la medida de lo posible. Generalmente son mas fáciles de usar y manejan mejor los errores, algo especialmente cierto en el tratamiento de cadenas.
+
+# Librerías
+Tomamos como base de que estamos haciendo una distribución de Linux y salvo requisitos puntuales, las aplicaciones no necesitan ser portables a otros sistemas operativos, con lo cual, siempre vamos a contar con estas librerías:
+
+* ANSI C (glibc)
+* Estándar C++ (libstdc++)
+* POSIX
+* Linux
+
+Gran parte de la funcionalidad específica de Linux se ofrece mediante la interfaz de /dev, /proc o /sysfs. Como se ha mencionado antes asumamos sin miedo que va a estar ahí siempre y hagamos uso del potencial que Linux ofrece.
+
+## Librerías de terceros
+En la medida de lo posible evitaremos arrastrar dependencias
