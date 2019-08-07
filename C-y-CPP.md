@@ -1,4 +1,26 @@
 Estos veteranos lenguajes son los empleados en prácticamente todas las piezas clave de Linux aunque entrañan muchas dificultades. Complejos a la par de necesarios, hemos decidido crear una guía de buenas prácticas para que los proyectos que acometamos con estos lenguajes lleguen a buen puerto.
 
-# C y C++ 
+# Lenguajes distintos 
 Es importante tener claro que se trata de dos lenguajes distintos, con compiladores distintos y distintas librerías. Es común creer que C++ es C con objetos, la realidad es que C++ implementa un subconjunto de C y es en gran medida compatible con este, pero nunca al 100%. Además si se trata de un entorno donde solo se emplea C, estaríamos arrastrando dependencias de C++ de forma innecesaria.
+
+Por ejemplo, si estamos haciendo un plugin de PAM, estamos hablando de C, con lo que compilamos con GCC y usamos sus librerías.
+```
+#include <stdio.h>
+
+int main(int argc,char* argv[])
+{
+    printf("Hello world\n");
+    return 0;
+}
+```
+En C++ tendríamos algo como esto:
+```
+#include <iostream>
+
+int main(int argc,char* argv[])
+{
+    std::cout<<"Hello world"<<std::endl;
+    return 0;
+}
+```
+Como se ha comentado antes, desde C++ se puede hacer uso de la librería ANSI C, pero intentaremos hacer las cosas usando las funciones de la librería estándar de C++ en la medida de lo posible. Generalmente son mas fáciles de usar y manejan mejor los errores, algo especialmente cierto en el tratamiento de cadenas.
