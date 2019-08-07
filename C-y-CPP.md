@@ -48,3 +48,12 @@ En aplicaciones de consola y servicios desaconsejamos su uso en la medida de lo 
 
 ## KDE Frameworks
 Aunque no está muy bien documentada, provee algunas buenas utilidades por encima de Qt. Por ejemplo, ayuda a crear aplicaciones que encajan con las lineas visuales de Plasma o a usar las traducciones de gettext. 
+
+## Edupals base toolkit
+Esta es una pequeña librería que estamos desarrollando que pretender cubrir algunas de las necesidades que no cubren las librerías estándar de C++ a la vez que facilita el acceso a algunas interfaces de Linux como puede ser el caso de /proc.
+
+Este base toolkit no depende de terceras librerías con el fin de tener una huella pequeña, tal y como se ha mencionado con anterioridad. Es especialmente útil en aplicaciones no gráficas.
+
+# Consola
+## stdin, stdout, stderr
+Hagamos un uso correcto de los file-descriptors estándar. La entrada (si la hay) la hacemos por stdin, por stdout sólo aquellas datos de salida que tengan algún valor, y los mensajes de depuración los restringimos a stderr. Esto afecta especialmente al print de python y al printf de C. En C++ podemos usar cerr o clog para mostrar mensajes en stderr y no usar cout a discreción.
