@@ -1,0 +1,4 @@
+Estos veteranos lenguajes son los empleados en prácticamente todas las piezas clave de Linux aunque entrañan muchas dificultades. Complejos a la par de necesarios, hemos decidido crear una guía de buenas prácticas para que los proyectos que acometamos con estos lenguajes lleguen a buen puerto.
+
+# C y C++ 
+Es importante tener claro que se trata de dos lenguajes distintos, con compiladores distintos y distintas librerías. Es común creer que C++ es C con objetos, la realidad es que C++ implementa un subconjunto de C y es en gran medida compatible con este, pero nunca al 100%. Además si se trata de un entorno donde solo se emplea C, estaríamos arrastrando dependencias de C++ de forma innecesaria.
