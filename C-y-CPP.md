@@ -41,5 +41,10 @@ En la medida de lo posible evitaremos arrastrar dependencias. Las dependencias d
 ## Librerías gráficas
 Empleamos Qt para las aplicaciones gráficas ya que hemos adoptado Plasma como escritorio, no usamos Gtk mas que para casos concretos.
 
+## Qt
+Qt está separada en diversos módulos, uno de ellos es QtCore. Proporciona la clase QObject a partir de la cual se cimienta todo Qt y prácticamente todo un framework completo con contenedores, señales, hilos... Antaño tenía su razón de ser, pero hoy en día con C++17 se puede prescindir en gran medida. Es una librería muy grande, con un estilo desfasado que requiere de mecanismos de pre-procesado de cabeceras que a veces dan problemas, además de complicar la construcción del proyecto.
+
+En aplicaciones de consola y servicios desaconsejamos su uso en la medida de lo posible.
+
 ## KDE Frameworks
-Aunque no está muy bien documentada, provee algunas buenas utilidades por encima de Qt.
+Aunque no está muy bien documentada, provee algunas buenas utilidades por encima de Qt. Por ejemplo, ayuda a crear aplicaciones que encajan con las lineas visuales de Plasma o a usar las traducciones de gettext. 
