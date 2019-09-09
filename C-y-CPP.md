@@ -56,4 +56,4 @@ Este base toolkit no depende de terceras librerías con el fin de tener una huel
 
 # Consola
 ## stdin, stdout, stderr
-Hagamos un uso correcto de los file-descriptors estándar. La entrada (si la hay) la hacemos por stdin, por stdout sólo aquellas datos de salida que tengan algún valor, y los mensajes de depuración los restringimos a stderr. Esto afecta especialmente al print de python y al printf de C. En C++ podemos usar cerr o clog para mostrar mensajes en stderr y no usar cout a discreción.
+Hagamos un uso correcto de los _file-descriptors_ estándar. La entrada (si la hay) la hacemos por stdin, por stdout sólo aquellas datos de salida que tengan algún valor, y los mensajes de depuración los restringimos a stderr. Esto afecta especialmente al print de python y al printf de C. En C++ podemos usar cerr o clog para mostrar mensajes en stderr y no usar cout a discreción.
