@@ -57,3 +57,17 @@ Este base toolkit no depende de terceras librerías con el fin de tener una huel
 # Consola
 ## stdin, stdout, stderr
 Hagamos un uso correcto de los _file-descriptors_ estándar. La entrada (si la hay) la hacemos por stdin, por stdout sólo aquellas datos de salida que tengan algún valor, y los mensajes de depuración los restringimos a stderr. Esto afecta especialmente al print de python y al printf de C. En C++ podemos usar cerr o clog para mostrar mensajes en stderr y no usar cout a discreción.
+
+## Argumentos
+Sería interesante ceñirnos a la convención de sintaxis de argumentos propuesta por GNU, que no es más que una extensión a la propuesta de POSIX.
+
+[GNU Argument Syntax](https://www.gnu.org/software/libc/manual/html_node/Argument-Syntax.html)
+
+Si bien, no es fácil hacerla cumplir en su totalidad si que es interesante que la leamos y la tengamos en mente cuando diseñemos la lectura de argumentos. Para C tenemos disponible las funciones _getopt_ y _argp_parse_ con el fin de facilitar la correcta implementación. En el toolkit de Edupals hay disponible tambien una clase para facilitar una correcta implementación de argumentos de entrada.
+
+# Herramientas de compilación
+## Compilador
+A efectos prácticos el mas conveniente es GCC, aunque CLang progresa positivamente, a día de hoy no es posible compilar el 100% de los paquetes con CLang, especialmente el kernel. Aunque es un compilador rápido y muy elegante, el código que genera rivaliza en rendimiento con GCC.
+
+## Estándar C/C++
+Existen distintas revisiones de ambos lenguajes: C89,C99,C11,C++98,C++03,C++11,C++14,C++17. Salvo requerimientos concretos de algún proyecto por cuestiones de retrocompatibilidad con librerías de terceros, recomiendo basarse en C11 y C++11 como mínimo. Actualmente KDE ya está basándose en C++17.
