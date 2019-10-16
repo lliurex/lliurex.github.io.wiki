@@ -63,11 +63,24 @@ Sería interesante ceñirnos a la convención de sintaxis de argumentos propuest
 
 [GNU Argument Syntax](https://www.gnu.org/software/libc/manual/html_node/Argument-Syntax.html)
 
-Si bien, no es fácil hacerla cumplir en su totalidad si que es interesante que la leamos y la tengamos en mente cuando diseñemos la lectura de argumentos. Para C tenemos disponible las funciones _getopt_ y _argp_parse_ con el fin de facilitar la correcta implementación. En el toolkit de Edupals hay disponible tambien una clase para facilitar una correcta implementación de argumentos de entrada.
+Si bien, no es fácil hacerla cumplir en su totalidad si que es interesante que la leamos y la tengamos en mente cuando diseñemos la lectura de argumentos. Para C tenemos disponible las funciones _getopt_ y _argp_parse_ con el fin de facilitar la correcta implementación. En el toolkit de Edupals hay disponible también una clase para facilitar una correcta implementación de argumentos de entrada.
 
 # Herramientas de compilación
 ## Compilador
 A efectos prácticos el mas conveniente es GCC, aunque CLang progresa positivamente, a día de hoy no es posible compilar el 100% de los paquetes con CLang, especialmente el kernel. Aunque es un compilador rápido y muy elegante, el código que genera rivaliza en rendimiento con GCC.
 
 ## Estándar C/C++
-Existen distintas revisiones de ambos lenguajes: C89,C99,C11,C++98,C++03,C++11,C++14,C++17. Salvo requerimientos concretos de algún proyecto por cuestiones de retrocompatibilidad con librerías de terceros, recomiendo basarse en C11 y C++11 como mínimo. Actualmente KDE ya está basándose en C++17.
+Existen distintas revisiones de ambos lenguajes, C89, C99 y C11 para el caso de C, y C++98, C++03, C++11, C++14, C++17 para C++. Salvo requerimientos concretos de algún proyecto por cuestiones de retrocompatibilidad con librerías de terceros, recomiendo basarse en C11 y C++11 como mínimo. Actualmente KDE ya está basándose en C++17.
+
+## Construcción
+Usemos siempre una herramienta de construcción evitando caer en la tentación de hacer scripts que ejecutan gcc. Como siempre, puede depender de la situación pero el sistema de construcción que deberemos emplear es **CMake**, por lo motivos a continuación:
+* Es el empleado por Qt/KDE en detrimento de QMake.
+* Es un sistema veterano y con generosa documentación.
+* A pequeña escala es fácil.
+
+Según el caso, se puede usar un Makefile, advierto a los aventureros de que no son fáciles. Meson es interesante, usa un lenguaje mas sofisticado que CMake y crea compilaciones mas rápidas, muchos proyectos importantes están migrando de Autoconf de Meson, no obstante no lo recomiendo en nuestro proyecto por los siguientes motivos:
+* No es actualmente muy _Qt-friendly_
+* La API no es estable
+* La documentación es mejorable
+
+En definitiva, necesita madurar. Evitamos usar Autoconf, pero seguro que vuestro propio instinto ya os hará huir de ellas.
