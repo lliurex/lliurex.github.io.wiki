@@ -83,4 +83,31 @@ Según el caso, se puede usar un Makefile, advierto a los aventureros de que no 
 * La API no es estable
 * La documentación es mejorable
 
-En definitiva, necesita madurar. Evitamos usar Autoconf, pero seguro que vuestro propio instinto ya os hará huir de ellas.
+En definitiva, necesita madurar. 
+
+Evitamos usar Autoconf, pero seguro que vuestro propio instinto ya os hará huir de ellas.
+
+## IDE
+Que cada cual use lo que quiera, pero todo proyecto debe de ser posible su construcción desde la consola, generalmente con CMake esto no será un problema. Lo importante es que el IDE nunca sea un requerimiento. 
+
+## Depuración
+La herramienta de depuración es esencialmente GDB, existen diversos _frontends_ para hacer su uso algo mas fácil. Las aplicaciones se despliegan sin símbolos de depuración, en el caso de que se quiera depurar una aplicación desplegada, es posible indicarle a GDB un directorio con los símbolos de depuración.
+
+GDB es duro, pero se aprende, evitemos caer en la tentación de los _printf_ masivos que luego se olvidan en producción.
+
+# Estilo
+Aunque en C si que existe un estilo _de facto_ bastante extendido, en C++ nos encontramos con todas las vertientes: PascalCase, camelCase y snake_case. Y a esto le sumamos sangría y metodologías.
+
+De forma resumida, la principal recomendación es **consistencia**, que al menos dentro de una misma clase todos los métodos y variables usen la misma convención de nombres. La segunda recomendación, como extensión de la primera, es que nos adaptemos al contexto, si por ejemplo vamos a hacer un plugin de Qt, usemos su convención de estilo.
+
+Ante la duda, estas son a grandes rasgos las reglas en las que se basa Edupals:
+* Usamos Inglés, siempre, nombres, variables y comentarios
+* Sangrado con 4 espacios
+* Incluimos en cada fichero la cabecera de la licencia: GPL, LGPL, ...
+* Si es una API, usamos comentarios compatibles con Doxygen
+* No pongamos dos o mas lineas en blanco, con una sobra
+* Los espacios de nombres en minúsculas
+* Las nombres de clases en PascalCase
+* Los métodos y variables en snake_case
+
+
